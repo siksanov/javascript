@@ -1,0 +1,53 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Функция-пометка</title>
+    </head>
+    <body>
+        <main>
+            <p>
+                <input id="val1"/>
+                <label for="val1">val1</label>
+            </p>
+            <p>
+                <input id="val2"/>
+                <label for="val2">val2</label>
+            </p>
+            <p id="result"></p>
+        </main>
+    </body>
+    <script>
+        const val1 = document.getElementById('val1');
+        const val2 = document.getElementById('val2');
+        const result = document.getElementById('result');
+
+        function getSum(strings, op1, op2) {
+            console.log(strings);
+            console.log(op1);
+            console.log(op2);
+            if (op1 || op2)
+                return `${strings[0]}${op1}${strings[1]}${op2}. ` +
+                        `Результат: ${op1 + op2}`;
+            return null;
+        }
+
+        function getDiff(strings, op1, op2) {
+            console.log(strings);
+            console.log(op1);
+            console.log(op2);
+            if (op1 || op2)
+                return `${strings[0]}${op1}${strings[1]}${op2}. ` +
+                        `Результат: ${op1 - op2}`;
+            return null;
+        }
+
+        function get_result() {
+            console.log(getSum`Сложим ${1} и ${2}. Каков результат?`)
+        }
+
+        val1.addEventListener('input', () => result.textContent = getSum`Сложим ${+val1.value} и ${+val2.value}. Каков результат?`);
+        val2.addEventListener('input', () => result.textContent = getDiff`Вычтем ${+val1.value} и ${+val2.value}. Каков результат?`)
+
+
+    </script>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>
+        2.4. Упражнение
+    </title>
+    <meta name="Упражнение" content="Взаимодействие с элементами взаимодействия" />
+</head>
+
+<body>
+    <input id="in" />
+    <label for="in">in</label>
+    <input id="mm" />
+    <label for="mm">mm</label>
+</body>
+
+<script>
+    const inches = document.getElementById('in');
+    const millimeters = document.getElementById('mm');
+
+    function convert_inches_to_millimeters() {
+
+        millimeters.value = this.value * 25.4;
+    }
+
+    function convert_millimeters_to_inches() {
+        inches.value = this.value / 25.4;
+    }
+
+    inches.addEventListener('input', convert_inches_to_millimeters);
+    millimeters.addEventListener('input', convert_millimeters_to_inches);
+
+
+</script>
+
+</html>

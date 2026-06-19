@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>
+        5.4. Упражнение
+    </title>
+    <meta name="Упражнение" content="Реализуем форматированный вывод чисел" />
+</head>
+
+<body>
+    <input id="inches" />
+    <label for="inches">inches</label>
+    <p id="millimeters"></p>
+</body>
+<script>
+    const format = {
+        style: 'unit',
+        unit: 'millimeter',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }
+
+    const inches = document.getElementById('inches');
+    const millimeters = document.getElementById('millimeters');
+
+    const convert_inches_to_millimeters = (event) => {
+        const mms = parseFloat(event.target.value) * 25.4;
+        console.log('log', mms);
+        millimeters.textContent = mms ? mms.toLocaleString('ru-RU', format) : null;
+    }
+
+    inches.addEventListener('input', convert_inches_to_millimeters);
+</script>
+
+</html>
