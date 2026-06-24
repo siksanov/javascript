@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Спойлер</title>
+        <style>
+            .spoiler {display: block}
+        </style>
+    </head>
+    <body>
+        <div>
+            <label for="headerSpoiler" class="spoiler">Заголовок спойлера:</label>
+            <input id="headerSpoiler" class="spoiler"/>
+            <label for="contentSpoiler" class="spoiler">Содержимое спойлера:</label>
+            <textarea id="contentSpoiler" class="spoiler"></textarea>
+            <button id="btnCreateSpoiler">Создать</button>
+        </div>
+        <h6 id="headerSpoiler1">Спойлер1</h6>
+        <div id="contentSpoiler1">Конент для спойлера1</div>
+    </body>
+</html>
+<script src="8.4.js"></script>
+<script>
+    const btnCreateSpoiler = document.getElementById('btnCreateSpoiler');
+    const headerSpoiler = document.getElementById('headerSpoiler');
+    const contentSpoiler = document.getElementById('contentSpoiler');
+    btnCreateSpoiler.addEventListener('click', () => createSpoiler(headerSpoiler.value, contentSpoiler.value));
+    const headerSpoiler2 = document.getElementById('headerSpoiler2');
+    const contentSpoiler2 = document.getElementById('contentSpoiler2');
+    createSpoilers(['headerSpoiler1', 'contentSpoiler1', true, 'highlighted'], ['headerSpoiler2', 'contentSpoiler2', , ''])
+</script>
