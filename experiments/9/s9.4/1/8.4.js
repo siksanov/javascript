@@ -1,5 +1,4 @@
 function createSpoiler(header, content, state = false, decoration) {
-    let stateSpoiler = false;
 
     if (typeof header === 'string') {
         const value = header;
@@ -20,22 +19,20 @@ function createSpoiler(header, content, state = false, decoration) {
     content.style.whiteSpace = 'pre-wrap';
     content.style.maxHeight = '0px';
     content.style.wordBreak = 'break-word';
-
-    if (state) {
-        onSpoiler();
-    }
+    onSpoiler();
 
 
     function onSpoiler() {
-        stateSpoiler = !stateSpoiler;
 
-        if (stateSpoiler) {
+        if (state) {
             content.style.maxHeight = 'none';
             header.textContent = header.textContent.replace('[+] ', '[-] ');
         } else {
             content.style.maxHeight = '0px';
             header.textContent = header.textContent.replace('[-] ', '[+] ');
         }
+
+        state = !state;
     }
 
 
